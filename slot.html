@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institute Room & Slot Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo"><h2>InstiManage</h2></div>
+            <ul>
+                <li onclick="switchView('dashboard')" id="nav-dashboard" class="active"><i class="fas fa-grid-2"></i> Slot Grid</li>
+                <li onclick="switchView('faculty-mgt')" id="nav-faculty-mgt"><i class="fas fa-chalkboard-teacher"></i> Faculty Mgt</li>
+                <li onclick="switchView('student-mgt')" id="nav-student-mgt"><i class="fas fa-user-graduate"></i> Student Mgt</li>
+            </ul>
+            <div class="sidebar-footer">
+                <p>Rooms: 4 | Cap: 9</p>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header>
+                <h1 id="view-title">Slot Grid (9 AM - 9 PM)</h1>
+                <div class="stats-header">
+                    <span class="badge bg-green">Available</span>
+                    <span class="badge bg-orange">Filling</span>
+                    <span class="badge bg-red">Full</span>
+                </div>
+            </header>
+
+            <!-- 1. SLOT GRID VIEW -->
+            <section id="dashboard-view" class="content-section">
+                <div class="room-container" id="room-grid">
+                    <!-- Rooms 1-4 will be generated here -->
+                </div>
+            </section>
+
+            <!-- 2. FACULTY MANAGEMENT -->
+            <section id="faculty-mgt-view" class="content-section" style="display: none;">
+                <div class="card">
+                    <h3>Add New Faculty</h3>
+                    <div class="form-row">
+                        <input type="text" id="fac-name" placeholder="Name">
+                        <input type="text" id="fac-subject" placeholder="Subject">
+                        <button onclick="addFaculty()" class="btn-primary">Add Faculty</button>
+                    </div>
+                </div>
+                <div class="card" style="margin-top: 20px;">
+                    <h3>Faculty List</h3>
+                    <table class="data-table">
+                        <thead><tr><th>Name</th><th>Subject</th><th>Action</th></tr></thead>
+                        <tbody id="faculty-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 3. STUDENT MANAGEMENT -->
+            <section id="student-mgt-view" class="content-section" style="display: none;">
+                <div class="card">
+                    <h3>Register Student</h3>
+                    <div class="form-row">
+                        <input type="text" id="stu-name" placeholder="Student Name">
+                        <button onclick="addStudent()" class="btn-primary">Register</button>
+                    </div>
+                </div>
+                <div class="card" style="margin-top: 20px;">
+                    <h3>Student List</h3>
+                    <table class="data-table">
+                        <thead><tr><th>Student Name</th><th>Action</th></tr></thead>
+                        <tbody id="student-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL FOR ASSIGNING SLOT -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal">
+            <h3 id="modal-title">Room X - 00:00</h3>
+            <hr>
+            <label>Assign Faculty & Subject:</label>
+            <select id="modal-faculty-select"></select>
+            
+            <label>Add Students (Max 9):</label>
+            <div id="modal-student-list" class="multi-select-area"></div>
+            
+            <div class="modal-btns">
+                <button onclick="closeModal()" class="btn-secondary">Cancel</button>
+                <button onclick="saveSlot()" class="btn-primary">Save Batch</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
